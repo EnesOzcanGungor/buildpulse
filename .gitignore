@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build artifacts
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Local runtime databases & logs
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+*.log
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

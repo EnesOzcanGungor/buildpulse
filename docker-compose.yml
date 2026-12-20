@@ -1,0 +1,77 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: buildpulse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: buildpulse
+      POSTGRES_USER: buildpulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-buildpulse_dev_secret}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buildpulse -d buildpulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26-alpine
+    container_name: buildpulse-clickhouse
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_DB: buildpulse
+      CLICKHOUSE_USER: buildpulse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-buildpulse_ch_secret}
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - ch_data:/var/lib/clickhouse
+      - ./infra/clickhouse/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8123/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: buildpulse-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    environment:
+      PORT: 3001
+      HOST: 0.0.0.0
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-min-32-chars}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+      DATABASE_URL: postgres://buildpulse:${POSTGRES_PASSWORD:-buildpulse_dev_secret}@postgres:5432/buildpulse
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: buildpulse
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-buildpulse_ch_secret}
+    ports:
+      - "3001:3001"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: buildpulse-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+
+volumes:
+  pg_data:
+  ch_data:

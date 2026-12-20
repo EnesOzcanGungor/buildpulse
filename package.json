@@ -1,0 +1,22 @@
+{
+  "name": "buildpulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BuildPulse — Bağımsız Oyun Stüdyoları İçin Uzaktan Performans, Bellek Sızıntısı ve Donanım Kıyaslama Platformu (BMT-315)",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm.cmd --workspace=apps/api run dev",
+    "dev:web": "npm.cmd --workspace=apps/web run dev",
+    "build": "npm.cmd --workspace=apps/api run build && npm.cmd --workspace=apps/web run build",
+    "test": "npm.cmd --workspace=apps/api run test",
+    "seed": "npm.cmd --workspace=apps/api run seed"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}
