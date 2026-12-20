@@ -339,7 +339,7 @@ export class BuildPulseStorage {
   // --- Projects ---
   listProjectsByOwner(ownerUserId: string): GameProjectRow[] {
     const rows = this.pg
-      .prepare('SELECT * FROM game_projects WHERE owner_user_id = ? ORDER BY created_at DESC')
+      .prepare('SELECT * FROM game_projects WHERE owner_user_id = ? ORDER BY created_at ASC')
       .all(ownerUserId);
     return normAll<GameProjectRow>(rows);
   }
