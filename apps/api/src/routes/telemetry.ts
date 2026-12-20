@@ -107,10 +107,15 @@ export function registerTelemetryRoutes(app: FastifyInstance, storage: BuildPuls
           reply.code(400).send({ error: 'Gzip sıkıştırmalı telemetri paketi çözümlenemedi.' });
           throw new Error('INVALID_GZIP');
         }
+        request.headers['content-encoding'] = 'identity';
       }
 
-      const { Readable } = await import('node:stream');
-      return Readable.from([decoded]);
+      request.headers['content-length'] = String(decoded.length);
+      const { PassThrough } = await import('node:stream');
+      const pt = new PassThrough();
+      pt.end(decoded);
+      (pt as unknown as { receivedEncodedLength: number }).receivedEncodedLength = decoded.length;
+      return pt;
     },
     schema: telemetryBatchSchema,
     handler: async (request, reply) => {

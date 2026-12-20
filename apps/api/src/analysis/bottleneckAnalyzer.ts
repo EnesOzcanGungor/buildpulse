@@ -193,8 +193,9 @@ export function computeGroupBottleneckScore(params: {
   primaryCause: string;
 } {
   // 1) Normalize P95 Frame Time Aşımı (0..100) — ağırlık: 0,40
+  // 33,3 ms (30 FPS) üzeri %66 aşım (~55 ms / 18 FPS) tam şiddet (100)
   const overflowRatio = Math.max(0, (params.p95FrameTimeMs - params.targetFrameTimeMs) / params.targetFrameTimeMs);
-  const normP95 = clamp(overflowRatio * 100, 0, 100);
+  const normP95 = clamp(overflowRatio * 150, 0, 100);
 
   // 2) Normalize Bellek Artış Eğimi (0..100) — ağırlık: 0,35
   // %15/10dk -> 60 puan, %25/10dk -> 100 puan
@@ -204,8 +205,8 @@ export function computeGroupBottleneckScore(params: {
   const normMem = clamp((positiveMemGrowth / 25) * 100, 0, 100);
 
   // 3) Normalize Draw Call & Hitch Oranı (0..100) — ağırlık: 0,25
-  // Draw call > 1500 artışa başlar, 4000+ -> 100
-  const normDraw = clamp(((params.avgDrawCalls - 1200) / 2800) * 100, 0, 100);
+  // Draw call > 1200 artışa başlar, 3500+ (SRS varsayılan eşik) -> 100
+  const normDraw = clamp(((params.avgDrawCalls - 1200) / 2300) * 100, 0, 100);
   const normHitch = clamp(params.hitchRatePct * 2.5, 0, 100);
   const normDrawAndHitch = clamp(0.55 * normDraw + 0.45 * normHitch, 0, 100);
 

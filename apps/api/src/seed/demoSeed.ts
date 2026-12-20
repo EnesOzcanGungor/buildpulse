@@ -231,8 +231,8 @@ export async function seedDemoDatabase(
     triggered_at: new Date(Date.now() - 28 * 60_000).toISOString(),
   });
 
-  // 18 testçi oturumu x 5 sahne -> ~50.400 satır (CyberRunner_Alpha) + ~1.800 satır (Anatolia_Odyssey)
-  const sessionsCount = options?.targetRows && options.targetRows < 10000 ? 6 : 18;
+  // 24 testçi oturumu x 5 sahne -> ~52.800 satır (CyberRunner_Alpha) + ~1.800 satır (Anatolia_Odyssey)
+  const sessionsCount = options?.targetRows && options.targetRows < 10000 ? 6 : 24;
   const stepSec = options?.targetRows && options.targetRows < 10000 ? 5 : 1;
   const nowMs = Date.now();
   const batch: TelemetrySampleRow[] = [];
