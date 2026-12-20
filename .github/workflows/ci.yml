@@ -1,0 +1,33 @@
+name: BuildPulse CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    env:
+      NODE_NO_WARNINGS: '1'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build API and Web
+        run: |
+          npm --workspace=apps/api run build
+          npm --workspace=apps/web run build
+
+      - name: Run KPI & Security Test Suite (BÖ-01, BÖ-03, BÖ-05)
+        run: npm --workspace=apps/api run test
