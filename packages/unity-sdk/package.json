@@ -1,0 +1,19 @@
+{
+  "name": "com.buildpulse.telemetry",
+  "version": "1.0.0",
+  "displayName": "BuildPulse Telemetry SDK",
+  "description": "Bağımsız oyun stüdyoları için düşük ek yüklü (< %1,5 CPU, < 15 MB RAM), KVKK uyumlu Unity 6 LTS uzaktan profiling ve bellek sızıntısı telemetri istemcisi.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "author": {
+    "name": "BuildPulse Ekibi (Gazi Üniversitesi BMT-315)",
+    "url": "https://github.com/EnesOzcanGungor/buildpulse"
+  },
+  "keywords": [
+    "telemetry",
+    "profiling",
+    "performance",
+    "memory-leak",
+    "kvkk"
+  ]
+}

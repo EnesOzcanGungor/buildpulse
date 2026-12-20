@@ -1,0 +1,89 @@
+using System;
+
+namespace BuildPulse.Telemetry
+{
+    /// <summary>
+    /// Sabit boyutlu, GC tahsissiz tek-üretici tek-tüketici (SPSC) halka tamponu (Ring Buffer).
+    /// Geçici ağ kesintilerinde en fazla 60 saniyelik telemetri örneğini bellekte tutar (Kabul-1, FR-4.4.1).
+    /// </summary>
+    public sealed class BuildPulseRingBuffer
+    {
+        private readonly TelemetrySample[] _buffer;
+        private readonly object _sync = new object();
+        private int _head;
+        private int _tail;
+        private int _count;
+
+        public int Capacity => _buffer.Length;
+
+        public int Count
+        {
+            get
+            {
+                lock (_sync)
+                {
+                    return _count;
+                }
+            }
+        }
+
+        public BuildPulseRingBuffer(int capacity = 600)
+        {
+            if (capacity < 16)
+            {
+                throw new ArgumentOutOfRangeException(nameof(capacity), "Halka tampon kapasitesi en az 16 olmalıdır.");
+            }
+            _buffer = new TelemetrySample[capacity];
+        }
+
+        public void Push(in TelemetrySample sample)
+        {
+            lock (_sync)
+            {
+                _buffer[_head] = sample;
+                _head = (_head + 1) % _buffer.Length;
+
+                if (_count == _buffer.Length)
+                {
+                    // Tampon dolduysa en eski kaydın üzerine yaz (oyun ana döngüsünü asla bloklama)
+                    _tail = (_tail + 1) % _buffer.Length;
+                }
+                else
+                {
+                    _count++;
+                }
+            }
+        }
+
+        public TelemetrySample[] DrainBatch(int maxItems)
+        {
+            lock (_sync)
+            {
+                if (_count == 0 || maxItems <= 0)
+                {
+                    return Array.Empty<TelemetrySample>();
+                }
+
+                int take = _count < maxItems ? _count : maxItems;
+                var result = new TelemetrySample[take];
+                for (int i = 0; i < take; i++)
+                {
+                    result[i] = _buffer[_tail];
+                    _tail = (_tail + 1) % _buffer.Length;
+                }
+                _count -= take;
+                return result;
+            }
+        }
+
+        public void Clear()
+        {
+            lock (_sync)
+            {
+                _head = 0;
+                _tail = 0;
+                _count = 0;
+            }
+        }
+    }
+}
