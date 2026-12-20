@@ -63,10 +63,12 @@ export function MemorySlopeChart({ data, dark }: MemoryChartProps) {
         top: 0,
         textStyle: { color: textColor, fontSize: 11 },
       },
-      grid: { left: 56, right: 20, top: 36, bottom: 54 },
+      grid: { left: 60, right: 28, top: 52, bottom: 72 },
       xAxis: {
         type: 'value',
         name: 'Süre (sn)',
+        nameLocation: 'middle',
+        nameGap: 24,
         nameTextStyle: { color: textColor, fontSize: 11 },
         axisLabel: { color: textColor, fontSize: 11 },
         splitLine: { lineStyle: { color: gridColor } },
@@ -195,7 +197,7 @@ export function SegmentComparisonChart({ data, dark }: SegmentChartProps) {
         top: 0,
         textStyle: { color: textColor, fontSize: 11 },
       },
-      grid: { left: 50, right: 54, top: 38, bottom: 44 },
+      grid: { left: 52, right: 58, top: 54, bottom: 46 },
       xAxis: {
         type: 'category',
         data: labels,
