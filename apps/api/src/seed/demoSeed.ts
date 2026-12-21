@@ -112,6 +112,17 @@ export async function seedDemoDatabase(
 ): Promise<{ seeded: boolean; rowsInserted: number; projectId: string | null }> {
   const existingUser = storage.getUserByEmail(DEMO_USER_EMAIL);
   if (existingUser && !options?.force) {
+    if (existingUser.full_name !== 'Demo Stüdyo') {
+      storage.pg.prepare("UPDATE developer_users SET full_name = 'Demo Stüdyo' WHERE id = ?").run(existingUser.id);
+    }
+    storage.ch
+      .prepare(
+        "UPDATE crash_correlations SET exception_message = REPLACE(exception_message, '[Canlı Demo] ', '') WHERE exception_message LIKE '[Canlı Demo]%'",
+      )
+      .run();
+    storage.ch
+      .prepare("UPDATE telemetry_events SET gpu_name = 'Intel Iris Xe Graphics' WHERE gpu_name LIKE '%WF-04%'")
+      .run();
     const projects = storage.listProjectsByOwner(existingUser.id);
     if (projects.length > 0) {
       const stats = storage.getProjectTelemetryStats(projects[0]!.id);
@@ -125,7 +136,7 @@ export async function seedDemoDatabase(
     existingUser ??
     storage.createUser({
       id: '11111111-1111-4111-8111-111111111111',
-      full_name: 'Recep Karabulut (Demo Stüdyo)',
+      full_name: 'Demo Stüdyo',
       email: DEMO_USER_EMAIL,
       password_hash: passwordHash,
     });

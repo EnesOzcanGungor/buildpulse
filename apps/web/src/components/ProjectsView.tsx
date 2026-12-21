@@ -86,12 +86,12 @@ export function ProjectsView({
         <div>
           <h2 className="text-xl font-bold tracking-tight">Projeler ve Telemetri Alım Anahtarları</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            UC-02 · Her proje için 256-bit entropili <code className="font-mono">bp_live_</code> anahtarı üretilir ve veritabanında yalnızca SHA-256 özeti saklanır.
+            Her proje için 256-bit entropili <code className="font-mono">bp_live_</code> anahtarı üretilir ve veritabanında yalnızca SHA-256 özeti saklanır.
           </p>
         </div>
       </div>
 
-      {/* Tek seferlik açık anahtar kutusu (FR-4.2.2) */}
+      {/* Tek seferlik açık anahtar kutusu */}
       {revealedKey && (
         <div className="rounded-2xl border-2 border-teal-500/70 bg-teal-50/70 dark:bg-teal-950/30 p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -128,7 +128,7 @@ export function ProjectsView({
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 inline-flex items-center gap-1.5">
                 <Code2 className="w-3.5 h-3.5" />
-                Unity 6 LTS C# Başlatma Kodu (FR-4.2.5)
+                Unity 6 LTS C# Başlatma Kodu
               </span>
               <button
                 type="button"

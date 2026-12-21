@@ -22,13 +22,13 @@ import { UnitySimulatorDrawer } from './components/UnitySimulatorDrawer';
 
 type TabKey = 'projects' | 'profiles' | 'report' | 'alerts' | 'integrations';
 
-// UI-3.1.1: Sol sabit 5 ana menü bağlantısı
-const NAV_ITEMS: Array<{ key: TabKey; label: string; short: string; icon: typeof Gauge }> = [
-  { key: 'projects', label: '1. Projeler & API Key', short: 'UC-02', icon: FolderKanban },
-  { key: 'profiles', label: '2. Donanım Profilleri', short: 'UC-03', icon: Cpu },
-  { key: 'report', label: '3. Darboğaz Raporu', short: 'UC-04', icon: Gauge },
-  { key: 'alerts', label: '4. Eşik & Uyarı Kuralları', short: 'UC-05', icon: BellRing },
-  { key: 'integrations', label: '5. Dış Entegrasyonlar', short: 'UC-06', icon: Webhook },
+// Sol sabit 5 ana menü bağlantısı
+const NAV_ITEMS: Array<{ key: TabKey; label: string; icon: typeof Gauge }> = [
+  { key: 'projects', label: 'Projeler & API Key', icon: FolderKanban },
+  { key: 'profiles', label: 'Donanım Profilleri', icon: Cpu },
+  { key: 'report', label: 'Darboğaz Raporu', icon: Gauge },
+  { key: 'alerts', label: 'Eşik & Uyarı Kuralları', icon: BellRing },
+  { key: 'integrations', label: 'Dış Entegrasyonlar', icon: Webhook },
 ];
 
 export function App() {
@@ -106,7 +106,6 @@ export function App() {
           </div>
           <div>
             <div className="font-bold tracking-tight leading-tight">BuildPulse</div>
-            <div className="text-[10px] text-slate-500">BMT-315 · v1.0 Prototip</div>
           </div>
         </div>
 
@@ -128,9 +127,6 @@ export function App() {
                 <span className="flex items-center gap-2.5">
                   <Icon className="w-4 h-4 shrink-0" />
                   <span>{item.label}</span>
-                </span>
-                <span className={`text-[9px] font-mono ${active ? 'text-teal-200' : 'text-slate-400'}`}>
-                  {item.short}
                 </span>
               </button>
             );
@@ -155,7 +151,7 @@ export function App() {
 
       {/* Sağ Ana İçerik */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Üst Aktif Proje / Sürüm Filtre Çubuğu (UI-3.1.1) */}
+        {/* Üst Aktif Proje / Sürüm Filtre Çubuğu */}
         <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-5 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             <select
@@ -208,7 +204,7 @@ export function App() {
               className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm"
             >
               <Gamepad2 className="w-3.5 h-3.5" />
-              <span>Canlı SDK Simülatörü (WF-04)</span>
+              <span>Canlı SDK Simülatörü</span>
             </button>
             <button
               type="button"

@@ -99,7 +99,7 @@ export function IntegrationsView({ token, projectId }: Props) {
       <div>
         <h2 className="text-xl font-bold tracking-tight">Dış Servis ve Hata Korelasyon Bağlantıları</h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          UC-06 · Webhook adresleri ve gizli anahtarlar <strong className="text-slate-700 dark:text-slate-200">AES-256-GCM</strong> ile şifrelenerek saklanır ve SSRF koruması altında doğrulanır.
+          Webhook adresleri ve gizli anahtarlar <strong className="text-slate-700 dark:text-slate-200">AES-256-GCM</strong> ile şifrelenerek saklanır ve SSRF koruması altında doğrulanır.
         </p>
       </div>
 

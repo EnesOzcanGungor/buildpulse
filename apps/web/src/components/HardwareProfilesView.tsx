@@ -84,7 +84,7 @@ export function HardwareProfilesView({ token, projectId }: Props) {
         <div>
           <h2 className="text-xl font-bold tracking-tight">Donanım Profili Matrisi ve Eşleştirme</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            UC-03 · Ara donanımlar ve sürücüsü VRAM döndürmeyen (-1) cihazlar <strong className="text-slate-700 dark:text-slate-200">%60 VRAM + %40 RAM</strong> ağırlıklı puanıyla zarif geri dönüşe (graceful fallback) tabi tutulur.
+            Ara donanımlar ve sürücüsü VRAM döndürmeyen (-1) cihazlar <strong className="text-slate-700 dark:text-slate-200">%60 VRAM + %40 RAM</strong> ağırlıklı puanıyla zarif geri dönüşe (graceful fallback) tabi tutulur.
           </p>
         </div>
         <button

@@ -9,7 +9,7 @@ import {
 } from '../analysis/hardwareMatcher.js';
 
 function buildUnitySnippet(projectId: string, plainKey: string, apiBaseUrl: string): string {
-  return `// BuildPulse Unity 6 LTS (6000.0+) Başlatma Kodu — UC-02 / FR-4.2.5
+  return `// BuildPulse Unity 6 LTS (6000.0+) Başlatma Kodu
 using UnityEngine;
 using BuildPulse.Telemetry;
 

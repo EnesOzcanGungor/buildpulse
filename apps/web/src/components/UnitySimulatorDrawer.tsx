@@ -35,7 +35,7 @@ export function UnitySimulatorDrawer({
 
   function showToast(msg: string) {
     setToast(msg);
-    setTimeout(() => setToast(null), 2000); // UI-3.1.5: 2 saniye görünür
+    setTimeout(() => setToast(null), 2000); // 2 saniye görünür
   }
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export function UnitySimulatorDrawer({
     if (!projectId) return;
     if (consent !== 'opt_in' && action !== 'sentry_crash') {
       showToast('KVKK Opt-In olmadan paket gönderilemez.');
-      addLog('Engellendi: Testçi açık rıza vermedi (FR-4.3.2).');
+      addLog('Engellendi: Testçi açık rıza vermedi.');
       return;
     }
 
@@ -99,8 +99,8 @@ export function UnitySimulatorDrawer({
               <Gamepad2 className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold">Canlı Unity 6 SDK Simülatörü (WF-04)</h2>
-              <p className="text-[11px] text-slate-500">{projectName || 'Proje seçilmedi'} · Derste Canlı Demo</p>
+              <h2 className="text-sm font-bold">Canlı Unity 6 SDK Simülatörü</h2>
+              <p className="text-[11px] text-slate-500">{projectName || 'Proje seçilmedi'} · Telemetri Akış Testi</p>
             </div>
           </div>
           <button
@@ -114,11 +114,11 @@ export function UnitySimulatorDrawer({
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
-          {/* Mini Oyun Ekranı + WF-04 Overlay */}
+          {/* Mini Oyun Ekranı + KVKK Overlay */}
           <div className="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-950 h-56 flex flex-col justify-between p-4">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(20,184,166,0.22),transparent_50%),radial-gradient(circle_at_20%_80%,rgba(99,102,241,0.25),transparent_50%)] pointer-events-none" />
 
-            {/* Sol üst < %5 yarı saydam F8 bilgi satırı (UI-3.1.5) */}
+            {/* Sol üst yarı saydam F8 bilgi satırı */}
             <div className="relative z-10 flex items-start justify-between">
               {toast ? (
                 <div className="px-2.5 py-1 rounded bg-slate-900/85 border border-amber-400/50 text-amber-200 text-[11px] font-medium shadow">
@@ -145,7 +145,7 @@ export function UnitySimulatorDrawer({
               <div className="relative z-10 rounded-xl bg-slate-900/95 border border-slate-700 p-3.5 text-white shadow-lg">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-teal-300 mb-1">
                   <ShieldCheck className="w-4 h-4" />
-                  6698 Sayılı KVKK Açık Rıza (WF-04)
+                  6698 Sayılı KVKK Açık Rıza
                 </div>
                 <p className="text-[11px] text-slate-300 leading-snug mb-3">
                   Yalnızca anonim FPS, RAM/VRAM, Draw Call ve donanım özeti toplanır. IP/MAC adresi veya dosya yolu
@@ -167,7 +167,7 @@ export function UnitySimulatorDrawer({
                     type="button"
                     onClick={() => {
                       setConsent('opt_out');
-                      addLog('KVKK Opt-Out seçildi. Sıfır ağ paketi gönderiliyor (FR-4.3.2).');
+                      addLog('KVKK Opt-Out seçildi. Ağ gönderimi durduruldu.');
                       showToast('Telemetri Göndermeden Oyna');
                     }}
                     className="py-1.5 px-2.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 text-[11px] font-medium"

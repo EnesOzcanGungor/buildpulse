@@ -128,7 +128,7 @@ export function BottleneckReportView({
         <div>
           <h2 className="text-xl font-bold tracking-tight">Optimizasyon Öncelik Listesi ve Darboğaz Raporu</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            UC-04 · Skor Formülü: <span className="font-mono">%40 P95 Kare Süresi + %35 Bellek Eğimi (OLS) + %25 Draw Call & Takılma</span>
+            Skor Formülü: <span className="font-mono">%40 P95 Kare Süresi + %35 Bellek Eğimi (OLS) + %25 Draw Call & Takılma</span>
           </p>
         </div>
 
@@ -173,14 +173,14 @@ export function BottleneckReportView({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
           <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-            <span>Sorgu Hızı (BÖ-01)</span>
+            <span>Sorgu Hızı</span>
             <Clock className="w-3.5 h-3.5 text-teal-600" />
           </div>
           <div className="text-2xl font-bold tabular-nums mt-1 text-teal-700 dark:text-teal-400">
             {report ? `${fmtTr(report.query_time_ms, 1)} ms` : '—'}
           </div>
           <div className="text-[11px] text-slate-400 mt-0.5">
-            {report ? `${fmtIntTr(report.analyzed_rows)} satır · Hedef < 1.800 ms` : 'Yükleniyor…'}
+            {report ? `${fmtIntTr(report.analyzed_rows)} satır analiz edildi` : 'Yükleniyor…'}
           </div>
         </div>
 
@@ -224,7 +224,7 @@ export function BottleneckReportView({
           <Info className="w-8 h-8 text-slate-400 mx-auto mb-2" />
           <p className="text-sm font-semibold">Seçilen kriterlere uygun telemetri kaydı bulunamadı.</p>
           <p className="text-xs text-slate-500 mt-1">
-            Sağ üstteki <strong>“Canlı Unity 6 SDK Simülatörü (WF-04)”</strong> ile anlık örnek gönderebilir veya filtreleri genişletebilirsiniz.
+            Sağ üstteki <strong>“Canlı SDK Simülatörü”</strong> ile anlık örnek gönderebilir veya filtreleri genişletebilirsiniz.
           </p>
         </div>
       ) : (

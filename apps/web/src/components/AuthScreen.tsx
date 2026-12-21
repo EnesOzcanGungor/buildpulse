@@ -60,19 +60,13 @@ export function AuthScreen({ onAuthenticated }: Props) {
         <div className="lg:col-span-6 bg-slate-900 text-white p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden">
           <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-teal-500/20 blur-3xl pointer-events-none" />
           <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-xs font-medium tracking-wide">
-              <span>BMT-315 DÖNEM PROJESİ</span>
-              <span>·</span>
-              <span>GAZİ ÜNİVERSİTESİ</span>
-            </div>
-
-            <div className="mt-6 flex items-center gap-3">
+            <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-teal-500 flex items-center justify-center shadow-lg shadow-teal-500/30">
                 <Activity className="w-6 h-6 text-slate-950" />
               </div>
               <div>
                 <h1 className="text-3xl font-bold tracking-tight">BuildPulse</h1>
-                <p className="text-xs text-slate-400">v1.0 MVP Prototip · Unity 6 LTS Destekli</p>
+                <p className="text-xs text-slate-400">Unity 6 LTS Telemetri ve Performans Platformu</p>
               </div>
             </div>
 
@@ -151,7 +145,7 @@ export function AuthScreen({ onAuthenticated }: Props) {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="Örn. Enes Özcan Güngör"
+                  placeholder="Ad Soyad"
                   className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
@@ -239,10 +233,10 @@ export function AuthScreen({ onAuthenticated }: Props) {
             className="w-full py-3 px-4 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-200 text-sm font-semibold flex items-center justify-center gap-2 transition disabled:opacity-60"
           >
             <Zap className="w-4 h-4" />
-            <span>Tek Tıkla Demo Stüdyo Girişi (BMT-315 Sunum)</span>
+            <span>Tek Tıkla Demo Stüdyo Girişi</span>
           </button>
           <p className="mt-2.5 text-center text-[11px] text-slate-500 dark:text-slate-400">
-            50.000+ satır pilot telemetri, 2 Unity 6 projesi, Sentry çökme izi ve eşik kuralları hazır yüklenir.
+            Örnek telemetri verileri, Unity 6 projeleri, Sentry çökme izi ve eşik kuralları hazır yüklenir.
           </p>
         </div>
       </div>
@@ -263,7 +257,7 @@ export function AuthScreen({ onAuthenticated }: Props) {
             </div>
             <div className="text-xs text-slate-600 dark:text-slate-300 space-y-2.5 leading-relaxed">
               <p>
-                <strong>Veri Sorumlusu:</strong> BuildPulse Platformu (Gazi Üniversitesi BMT-315 Akademik Prototip).
+                <strong>Veri Sorumlusu:</strong> BuildPulse Platformu.
               </p>
               <p>
                 <strong>Geliştirici Hesap Verileri:</strong> Ad-soyad ve e-posta adresiniz yalnızca çalışma alanı

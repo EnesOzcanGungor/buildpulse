@@ -101,7 +101,7 @@ export function AlertsView({ token, projectId, refreshTick }: Props) {
       <div>
         <h2 className="text-xl font-bold tracking-tight">Performans Eşik Değer Uyarıları ve Günlüğü</h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          UC-05 · Tekrarlama önleme süresi (<code className="font-mono">cooldown</code>) dolmadan aynı kural/sahne/segment için ikinci dış bildirim gönderilmez (FR-4.5.4).
+          Tekrarlama önleme süresi (<code className="font-mono">cooldown</code>) dolmadan aynı kural/sahne/segment için ikinci dış bildirim gönderilmez.
         </p>
       </div>
 

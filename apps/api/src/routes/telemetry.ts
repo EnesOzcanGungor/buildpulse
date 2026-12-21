@@ -91,7 +91,7 @@ export function registerTelemetryRoutes(app: FastifyInstance, storage: BuildPuls
         totalBytes += buf.length;
         if (totalBytes > MAX_COMPRESSED_BYTES) {
           reply.code(413).send({
-            error: 'Telemetri paketi 64 KB üst sınırını aştı (CI-3.3.2). Lütfen örnek sayısını azaltıp Gzip sıkıştırmasını etkinleştirin.',
+            error: 'Telemetri paketi 64 KB üst sınırını aştı. Lütfen örnek sayısını azaltıp Gzip sıkıştırmasını etkinleştirin.',
           });
           throw new Error('PAYLOAD_TOO_LARGE');
         }
