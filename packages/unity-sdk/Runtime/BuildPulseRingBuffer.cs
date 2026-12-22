@@ -4,7 +4,7 @@ namespace BuildPulse.Telemetry
 {
     /// <summary>
     /// Sabit boyutlu, GC tahsissiz tek-üretici tek-tüketici (SPSC) halka tamponu (Ring Buffer).
-    /// Geçici ağ kesintilerinde en fazla 60 saniyelik telemetri örneğini bellekte tutar (Kabul-1, FR-4.4.1).
+    /// İki aşamalı Peek/Commit desteği sayesinde ağ kesintilerinde örnekler kaybolmaz.
     /// </summary>
     public sealed class BuildPulseRingBuffer
     {
@@ -13,6 +13,7 @@ namespace BuildPulse.Telemetry
         private int _head;
         private int _tail;
         private int _count;
+        private int _epoch;
 
         public int Capacity => _buffer.Length;
 
@@ -55,6 +56,48 @@ namespace BuildPulse.Telemetry
             }
         }
 
+        /// <summary>
+        /// Örnekleri kuyruktan silmeden kopyalar. Gönderim başarılıysa CommitDrain çağrılmalıdır.
+        /// </summary>
+        public TelemetrySample[] PeekBatch(int maxItems, out int epoch)
+        {
+            lock (_sync)
+            {
+                epoch = _epoch;
+                if (_count == 0 || maxItems <= 0)
+                {
+                    return Array.Empty<TelemetrySample>();
+                }
+
+                int take = _count < maxItems ? _count : maxItems;
+                var result = new TelemetrySample[take];
+                for (int i = 0; i < take; i++)
+                {
+                    int idx = (_tail + i) % _buffer.Length;
+                    result[i] = _buffer[idx];
+                }
+                return result;
+            }
+        }
+
+        /// <summary>
+        /// Ağ gönderimi onaylandıktan sonra kuyruğu ilerletir. Arada Clear() çağrıldıysa işlem atlanır.
+        /// </summary>
+        public void CommitDrain(int count, int epoch)
+        {
+            lock (_sync)
+            {
+                if (epoch != _epoch || count <= 0 || _count == 0)
+                {
+                    return;
+                }
+
+                int remove = count < _count ? count : _count;
+                _tail = (_tail + remove) % _buffer.Length;
+                _count -= remove;
+            }
+        }
+
         public TelemetrySample[] DrainBatch(int maxItems)
         {
             lock (_sync)
@@ -83,6 +126,7 @@ namespace BuildPulse.Telemetry
                 _head = 0;
                 _tail = 0;
                 _count = 0;
+                _epoch++;
             }
         }
     }
